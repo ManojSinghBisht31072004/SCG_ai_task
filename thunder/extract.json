@@ -1,0 +1,73 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Day2 – Gemini Extract API",
+  "collectionId": "day2-gemini-001",
+  "dateExported": "2026-05-08",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "id": "req-001",
+      "name": "01 – Health Check",
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/health",
+      "headers": [],
+      "body": { "type": "none" }
+    },
+    {
+      "id": "req-002",
+      "name": "02 – All Fields Present",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/extract",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"text\": \"Hi, my name is John Smith and I need help. Reach me at john.smith@example.com. Very frustrated with the login issue!\"\n}"
+      }
+    },
+    {
+      "id": "req-003",
+      "name": "03 – No Email",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/extract",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"text\": \"Robert Wilson here. I was charged twice this month. Please fix this immediately!\"\n}"
+      }
+    },
+    {
+      "id": "req-004",
+      "name": "04 – Positive Tweet",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/extract",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"text\": \"Just received my order and it is amazing! Super fast delivery. Love this company!\"\n}"
+      }
+    },
+    {
+      "id": "req-005",
+      "name": "05 – Empty Text (Error Case)",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/extract",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"text\": \"\"\n}"
+      }
+    },
+    {
+      "id": "req-006",
+      "name": "06 – Hindi Edge Case",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/extract",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"text\": \"नमस्ते, मेरा नाम Amit Verma है और मेरी email amit.verma@gmail.com है। मुझे आपकी सेवा बहुत अच्छी लगी।\"\n}"
+      }
+    }
+  ]
+}
